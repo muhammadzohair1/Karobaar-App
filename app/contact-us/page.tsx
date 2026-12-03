@@ -1,6 +1,7 @@
-"use client";
-import React, { useState } from "react";
-import Link from "next/link";
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   Mail,
   MapPin,
@@ -14,9 +15,9 @@ import {
   AlertCircle,
   Loader2,
   MessageSquare,
-} from "lucide-react";
+} from 'lucide-react';
 
-const GithubIcon = ({ className }) => (
+const GithubIcon = ({ className }: { className?: string }) => (
   <svg
     className={className}
     viewBox="0 0 24 24"
@@ -31,7 +32,7 @@ const GithubIcon = ({ className }) => (
   </svg>
 );
 
-const LinkedinIcon = ({ className }) => (
+const LinkedinIcon = ({ className }: { className?: string }) => (
   <svg
     className={className}
     viewBox="0 0 24 24"
@@ -42,7 +43,7 @@ const LinkedinIcon = ({ className }) => (
   </svg>
 );
 
-const TwitterIcon = ({ className }) => (
+const TwitterIcon = ({ className }: { className?: string }) => (
   <svg
     className={className}
     viewBox="0 0 24 24"
@@ -54,50 +55,50 @@ const TwitterIcon = ({ className }) => (
 );
 
 export default function ContactUsPage() {
-  const contactEmail = "support@karobaar.pk";
+  const contactEmail = 'support@karobaar.pk';
 
   const [copied, setCopied] = useState(false);
 
   const inquiryTypes = [
-    "Laptop Recommendation",
-    "Order & Warranty",
-    "Bulk / Business Order",
-    "Technical Support",
+    'Laptop Recommendation',
+    'Order & Warranty',
+    'Bulk / Business Order',
+    'Technical Support',
   ];
 
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    inquiryType: "Laptop Recommendation",
-    message: "",
+    name: '',
+    email: '',
+    inquiryType: 'Laptop Recommendation',
+    message: '',
   });
 
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
 
   const handleCopyEmail = async () => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(contactEmail);
       } else {
-        const textArea = document.createElement("textarea");
+        const textArea = document.createElement('textarea');
         textArea.value = contactEmail;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-999999px";
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
         document.body.appendChild(textArea);
         textArea.focus();
         textArea.select();
-        document.execCommand("copy");
+        document.execCommand('copy');
         textArea.remove();
       }
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch (err) {
-      console.error("Failed to copy email:", err);
+      console.error('Failed to copy email:', err);
     }
   };
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -107,92 +108,92 @@ export default function ContactUsPage() {
     if (errors[name]) {
       setErrors((prev) => ({
         ...prev,
-        [name]: "",
+        [name]: '',
       }));
     }
   };
 
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
 
     if (!formData.name.trim()) {
-      newErrors.name = "Please enter your name.";
+      newErrors.name = 'Please enter your name.';
     } else if (formData.name.trim().length < 2) {
-      newErrors.name = "Name must be at least 2 characters.";
+      newErrors.name = 'Name must be at least 2 characters.';
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
-      newErrors.email = "Please enter your email address.";
+      newErrors.email = 'Please enter your email address.';
     } else if (!emailRegex.test(formData.email.trim())) {
-      newErrors.email = "Please enter a valid email address.";
+      newErrors.email = 'Please enter a valid email address.';
     }
 
     if (!formData.message.trim()) {
-      newErrors.message = "Please include a short message.";
+      newErrors.message = 'Please include a short message.';
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = "Message should be at least 10 characters long.";
+      newErrors.message = 'Message should be at least 10 characters long.';
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
-    setStatus("submitting");
+    setStatus('submitting');
 
     setTimeout(() => {
-      setStatus("success");
+      setStatus('success');
     }, 1200);
   };
 
   const handleReset = () => {
     setFormData({
-      name: "",
-      email: "",
-      inquiryType: "Laptop Recommendation",
-      message: "",
+      name: '',
+      email: '',
+      inquiryType: 'Laptop Recommendation',
+      message: '',
     });
     setErrors({});
-    setStatus("idle");
+    setStatus('idle');
   };
 
   const socialLinks = [
     {
-      name: "GitHub",
-      handle: "@muhammadzohair1",
-      href: "https://github.com/muhammadzohair1",
+      name: 'GitHub',
+      handle: '@muhammadzohair1',
+      href: 'https://github.com/muhammadzohair1',
       icon: GithubIcon,
     },
     {
-      name: "LinkedIn",
-      handle: "in/karobaar-tech",
-      href: "https://linkedin.com",
+      name: 'LinkedIn',
+      handle: 'in/karobaar-tech',
+      href: 'https://linkedin.com',
       icon: LinkedinIcon,
     },
     {
-      name: "Twitter / X",
-      handle: "@karobaar_pk",
-      href: "https://twitter.com",
+      name: 'Twitter / X',
+      handle: '@karobaar_pk',
+      href: 'https://twitter.com',
       icon: TwitterIcon,
     },
   ];
 
   return (
-    <main className="overflow-hidden bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+    <main className="overflow-hidden bg-slate-50 text-slate-900 selection:bg-brand-100 selection:text-brand-900">
       {/* HERO SECTION (Matches About Page Hero) */}
       <section className="relative px-4 pb-16 pt-20 sm:px-6 lg:px-8 lg:pt-28">
         {/* Background Decoration */}
-        <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-80 w-80 -translate-x-1/2 rounded-full bg-indigo-200/30 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-0 -z-0 h-80 w-80 -translate-x-1/2 rounded-full bg-brand-200/30 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-indigo-700">
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-brand-700">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-600" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-600" />
             </span>
             Direct Hardware Support
           </span>
@@ -201,7 +202,7 @@ export default function ContactUsPage() {
             Talk Directly to
             <br className="hidden sm:block" />
             Our Tech{' '}
-            <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-600 via-blue-600 to-brand-500 bg-clip-text text-transparent">
               Specialists.
             </span>
           </h1>
@@ -209,21 +210,21 @@ export default function ContactUsPage() {
           <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">
             Need help picking the right processor and RAM for your workflow,
             checking warranty coverage, or placing a bulk order? Reach out to{' '}
-            <span className="font-semibold text-indigo-600">Karobaar</span>{' '}
+            <span className="font-semibold text-brand-600">Karobaar</span>{' '}
             and get honest answers in under 2 hours.
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <a
               href="#contact-form"
-              className="rounded-full bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition-all hover:-translate-y-1 hover:bg-indigo-700 hover:shadow-indigo-300"
+              className="rounded-full bg-brand-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:-translate-y-1 hover:bg-brand-700 hover:shadow-brand-300"
             >
               Send a Message
             </a>
 
             <Link
               href="/#lineup"
-              className="rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition-all hover:border-indigo-200 hover:text-indigo-600"
+              className="rounded-full border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-700 shadow-sm transition-all hover:border-brand-200 hover:text-brand-600"
             >
               Explore Our Laptops
             </Link>
@@ -240,10 +241,10 @@ export default function ContactUsPage() {
           {/* LEFT COLUMN: Contact Info Cards & Social Links */}
           <div className="space-y-6 lg:col-span-5">
             {/* Direct Email Card */}
-            <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/50">
+            <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-100/50">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-colors duration-200 group-hover:bg-indigo-600 group-hover:text-white">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-200 group-hover:bg-brand-600 group-hover:text-white">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
@@ -252,7 +253,7 @@ export default function ContactUsPage() {
                     </p>
                     <a
                       href={`mailto:${contactEmail}`}
-                      className="break-all text-base font-bold text-slate-900 transition-colors hover:text-indigo-600 sm:text-lg"
+                      className="break-all text-base font-bold text-slate-900 transition-colors hover:text-brand-600 sm:text-lg"
                     >
                       {contactEmail}
                     </a>
@@ -267,14 +268,15 @@ export default function ContactUsPage() {
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
                   title="Copy email to clipboard"
-                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition-all duration-200 ${copied
-                      ? "border-indigo-200 bg-indigo-50 text-indigo-700"
-                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-200 hover:bg-white hover:text-indigo-600"
-                    }`}
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition-all duration-200 ${
+                    copied
+                      ? 'border-brand-200 bg-brand-50 text-brand-700'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-200 hover:bg-white hover:text-brand-600'
+                  }`}
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-indigo-600" />
+                      <Check className="h-3.5 w-3.5 text-brand-600" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -288,9 +290,9 @@ export default function ContactUsPage() {
             </div>
 
             {/* Location Card */}
-            <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/50">
+            <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-100/50">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-colors duration-200 group-hover:bg-indigo-600 group-hover:text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-200 group-hover:bg-brand-600 group-hover:text-white">
                   <MapPin className="h-5 w-5" />
                 </div>
                 <div>
@@ -308,9 +310,9 @@ export default function ContactUsPage() {
             </div>
 
             {/* Response Time Card */}
-            <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/50">
+            <div className="group rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-100/50">
               <div className="flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-colors duration-200 group-hover:bg-indigo-600 group-hover:text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition-colors duration-200 group-hover:bg-brand-600 group-hover:text-white">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
@@ -333,7 +335,7 @@ export default function ContactUsPage() {
                 <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">
                   Connect With Us
                 </h3>
-                <Sparkles className="h-4 w-4 text-indigo-600" />
+                <Sparkles className="h-4 w-4 text-brand-600" />
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
@@ -345,14 +347,14 @@ export default function ContactUsPage() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-white hover:shadow-md hover:shadow-indigo-100/40"
+                      className="group flex items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-md hover:shadow-brand-100/40"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="rounded-lg border border-slate-200/70 bg-white p-2 text-slate-700 transition-colors group-hover:border-indigo-200 group-hover:text-indigo-600">
+                        <div className="rounded-lg border border-slate-200/70 bg-white p-2 text-slate-700 transition-colors group-hover:border-brand-200 group-hover:text-brand-600">
                           <IconComponent className="h-4 w-4" />
                         </div>
                         <div>
-                          <div className="text-sm font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
+                          <div className="text-sm font-bold text-slate-900 transition-colors group-hover:text-brand-600">
                             {social.name}
                           </div>
                           <div className="text-xs text-slate-500">
@@ -360,7 +362,7 @@ export default function ContactUsPage() {
                           </div>
                         </div>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-indigo-600" />
+                      <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-600" />
                     </a>
                   );
                 })}
@@ -370,14 +372,14 @@ export default function ContactUsPage() {
 
           {/* RIGHT COLUMN: Interactive Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-indigo-100/40 sm:p-10">
-              {status === "success" ? (
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-brand-100/40 sm:p-10">
+              {status === 'success' ? (
                 <div className="mx-auto max-w-md py-10 text-center sm:py-14">
-                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
+                  <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-200">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
 
-                  <span className="inline-block rounded-full bg-indigo-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-indigo-700">
+                  <span className="inline-block rounded-full bg-brand-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-700">
                     Inquiry Logged
                   </span>
 
@@ -386,25 +388,25 @@ export default function ContactUsPage() {
                   </h2>
 
                   <p className="mt-3 mb-8 text-sm leading-7 text-slate-600 sm:text-base">
-                    Thank you for reaching out,{" "}
+                    Thank you for reaching out,{' '}
                     <span className="font-bold text-slate-900">
                       {formData.name}
                     </span>
-                    . One of our hardware technicians has received your{" "}
-                    <span className="font-semibold text-indigo-600">
+                    . One of our hardware technicians has received your{' '}
+                    <span className="font-semibold text-brand-600">
                       {formData.inquiryType.toLowerCase()}
-                    </span>{" "}
-                    inquiry and will reply to{" "}
+                    </span>{' '}
+                    inquiry and will reply to{' '}
                     <span className="font-semibold text-slate-800">
                       {formData.email}
-                    </span>{" "}
+                    </span>{' '}
                     within 2 hours.
                   </p>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-indigo-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition-all hover:-translate-y-1 hover:bg-indigo-700"
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all hover:-translate-y-1 hover:bg-brand-700"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Send Another Message
@@ -413,12 +415,12 @@ export default function ContactUsPage() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div className="border-b border-slate-100 pb-6">
-                    <span className="inline-block rounded-full bg-indigo-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-indigo-700">
+                    <span className="inline-block rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-brand-700">
                       Ask a Technician
                     </span>
                     <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                      How Can We{" "}
-                      <span className="bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
+                      How Can We{' '}
+                      <span className="bg-gradient-to-r from-brand-600 to-blue-500 bg-clip-text text-transparent">
                         Help You?
                       </span>
                     </h2>
@@ -447,8 +449,8 @@ export default function ContactUsPage() {
                               }))
                             }
                             className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-all duration-200 sm:text-sm ${isSelected
-                                ? "border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-200"
-                                : "border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-200 hover:bg-white hover:text-indigo-600"
+                                ? 'border-brand-600 bg-brand-600 text-white shadow-md shadow-brand-200'
+                                : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-brand-200 hover:bg-white hover:text-brand-600'
                               }`}
                           >
                             {type}
@@ -465,7 +467,7 @@ export default function ContactUsPage() {
                         htmlFor="name"
                         className="mb-1.5 block text-sm font-bold text-slate-800"
                       >
-                        Your Name <span className="text-indigo-600">*</span>
+                        Your Name <span className="text-brand-600">*</span>
                       </label>
                       <input
                         id="name"
@@ -476,8 +478,8 @@ export default function ContactUsPage() {
                         value={formData.name}
                         onChange={handleChange}
                         className={`w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2 ${errors.name
-                            ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-                            : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20"
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                            : 'border-slate-200 focus:border-brand-500 focus:ring-brand-500/20'
                           }`}
                       />
                       {errors.name && (
@@ -493,7 +495,7 @@ export default function ContactUsPage() {
                         htmlFor="email"
                         className="mb-1.5 block text-sm font-bold text-slate-800"
                       >
-                        Email Address <span className="text-indigo-600">*</span>
+                        Email Address <span className="text-brand-600">*</span>
                       </label>
                       <input
                         id="email"
@@ -504,8 +506,8 @@ export default function ContactUsPage() {
                         value={formData.email}
                         onChange={handleChange}
                         className={`w-full rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2 ${errors.email
-                            ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-                            : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20"
+                            ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                            : 'border-slate-200 focus:border-brand-500 focus:ring-brand-500/20'
                           }`}
                       />
                       {errors.email && (
@@ -524,7 +526,7 @@ export default function ContactUsPage() {
                         htmlFor="message"
                         className="block text-sm font-bold text-slate-800"
                       >
-                        Message <span className="text-indigo-600">*</span>
+                        Message <span className="text-brand-600">*</span>
                       </label>
                       <span className="text-xs font-medium text-slate-400">
                         {formData.message.length} chars
@@ -538,8 +540,8 @@ export default function ContactUsPage() {
                       value={formData.message}
                       onChange={handleChange}
                       className={`w-full resize-y rounded-xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2 ${errors.message
-                          ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
-                          : "border-slate-200 focus:border-indigo-500 focus:ring-indigo-500/20"
+                          ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                          : 'border-slate-200 focus:border-brand-500 focus:ring-brand-500/20'
                         }`}
                     />
                     {errors.message && (
@@ -554,10 +556,10 @@ export default function ContactUsPage() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      disabled={status === "submitting"}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-indigo-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+                      disabled={status === 'submitting'}
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-brand-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-brand-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-brand-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      {status === "submitting" ? (
+                      {status === 'submitting' ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
                           <span>Sending Message...</span>
@@ -589,16 +591,16 @@ export default function ContactUsPage() {
           <div className="absolute inset-0 bg-slate-950/80" />
 
           {/* Decorative Glow */}
-          <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl" />
+          <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-brand-500/30 blur-3xl" />
 
           <div className="relative z-10">
-            <span className="inline-block rounded-full border border-indigo-400/30 bg-indigo-500/20 px-4 py-2 text-xs font-bold uppercase tracking-widest text-indigo-200">
+            <span className="inline-block rounded-full border border-brand-400/30 bg-brand-500/20 px-4 py-2 text-xs font-bold uppercase tracking-widest text-brand-200">
               40-Point Inspected Machines
             </span>
 
             <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-extrabold leading-tight text-white sm:text-4xl">
               Not Sure Which Spec
-              <span className="block bg-gradient-to-r from-indigo-300 to-blue-300 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-brand-300 to-blue-300 bg-clip-text text-transparent">
                 Fits Your Budget?
               </span>
             </h2>
@@ -611,7 +613,7 @@ export default function ContactUsPage() {
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <Link
                 href="/#lineup"
-                className="rounded-full bg-indigo-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-900/40 transition-all hover:-translate-y-1 hover:bg-indigo-500"
+                className="rounded-full bg-brand-600 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-900/40 transition-all hover:-translate-y-1 hover:bg-brand-500"
               >
                 Browse Laptops →
               </Link>
